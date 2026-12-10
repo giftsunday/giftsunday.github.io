@@ -3,222 +3,478 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gift Sunday — Finance Expert & AI/LLM Evaluation Specialist</title>
+<title>Gift Sunday, finance and AI evaluation</title>
+<meta name="description" content="Gift Sunday: finance expert and AI/LLM evaluation specialist (RLHF). Financial analysis, rubric design, hallucination detection and finance automation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+  /* Layout idea: an analyst's dossier. Masthead with portrait, a figures strip,
+     ledger tables for capabilities and project work, a four-step method,
+     a case file with real code, an audit-trail timeline, credentials, contact. */
   :root {
-    --navy: #0f2540;
-    --accent: #2563eb;
-    --text: #1a1a1a;
-    --muted: #5a6472;
-    --bg-soft: #f6f8fb;
-    --border: #e3e8ef;
+    --paper: #f6f1e6;
+    --paper-raised: #eee5d1;
+    --ink: #17213a;
+    --ink-soft: #545b6c;
+    --rule: rgba(23, 33, 58, 0.15);
+    --rule-strong: rgba(23, 33, 58, 0.32);
+    --brass: #8a5a22;
+    --brass-deep: #6b4518;
+    --code-bg: #14203a;
+    --display: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --body: "IBM Plex Sans", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    --mono: "IBM Plex Mono", "SFMono-Regular", Menlo, Consolas, monospace;
   }
   * { box-sizing: border-box; }
+  html { color-scheme: light; }
   body {
     margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    color: var(--text);
-    line-height: 1.6;
-    background: #ffffff;
+    background-color: var(--paper);
+    background-image: repeating-linear-gradient(to bottom, transparent 0 39px, var(--rule) 39px 40px);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.62;
   }
-  header {
-    background: var(--navy);
-    color: #fff;
-    padding: 56px 24px 48px;
-    text-align: center;
+  a { color: var(--brass-deep); }
+  a:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+  h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
+  p { margin: 0; }
+  .wrap { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+  .mono { font-family: var(--mono); }
+
+  /* Masthead */
+  .masthead {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 28px;
+    align-items: end;
+    padding: 56px 0 26px;
+    border-bottom: 2.5px solid var(--ink);
   }
-  header h1 { margin: 0 0 6px; font-size: 2.1rem; letter-spacing: 0.5px; }
-  header .role { font-size: 1.05rem; color: #cfe0ff; margin-bottom: 18px; }
-  header .links a {
-    color: #fff;
-    text-decoration: none;
-    margin: 0 10px;
-    font-size: 0.92rem;
-    border-bottom: 1px solid rgba(255,255,255,0.4);
-    padding-bottom: 2px;
-  }
-  header .links a:hover { border-bottom-color: #fff; }
-  main { max-width: 860px; margin: 0 auto; padding: 0 24px; }
-  section { padding: 44px 0; border-bottom: 1px solid var(--border); }
-  section:last-of-type { border-bottom: none; }
-  h2 {
-    font-size: 1.3rem;
-    color: var(--navy);
-    margin-bottom: 18px;
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    letter-spacing: 0.6px;
+    color: var(--brass-deep);
+    margin-bottom: 14px;
   }
-  p.lead { font-size: 1.02rem; color: var(--text); max-width: 700px; }
-  .skills-grid {
+  .masthead h1 { font-size: clamp(2.2rem, 5.5vw, 3.1rem); font-weight: 700; letter-spacing: -0.015em; line-height: 1.1; }
+  .role-line { font-family: var(--mono); font-size: 0.9rem; color: var(--ink-soft); margin-top: 12px; }
+  .status {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 18px;
+    padding: 5px 12px;
+    border: 1px solid var(--rule-strong);
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.03em;
+    background: var(--paper);
+  }
+  .status::before {
+    content: "";
+    width: 7px; height: 7px;
+    background: #3f7a4a;
+    border-radius: 50%;
+    margin-right: 9px;
+  }
+  .meta-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-  }
-  .skill-tag {
-    background: var(--bg-soft);
-    border: 1px solid var(--border);
-    color: var(--navy);
-    padding: 6px 12px;
-    border-radius: 20px;
-    font-size: 0.85rem;
-  }
-  .job {
-    margin-bottom: 26px;
-  }
-  .job h3 { margin: 0; font-size: 1.05rem; color: var(--text); }
-  .job .meta { color: var(--muted); font-size: 0.88rem; margin-bottom: 8px; }
-  .job ul { margin: 6px 0 0; padding-left: 20px; }
-  .job li { margin-bottom: 4px; font-size: 0.95rem; }
-  .project-card {
-    background: var(--bg-soft);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 24px;
-  }
-  .project-card h3 { margin-top: 0; color: var(--navy); }
-  .project-card .tags { margin: 10px 0; }
-  .project-card .tag {
-    display: inline-block;
-    background: #e8f0fe;
-    color: var(--accent);
-    padding: 3px 10px;
-    border-radius: 12px;
+    gap: 6px 20px;
+    margin-top: 18px;
+    font-family: var(--mono);
     font-size: 0.78rem;
-    margin-right: 6px;
-    margin-bottom: 6px;
+    color: var(--ink-soft);
   }
+  .meta-row a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule-strong); }
+  .meta-row a:hover { border-bottom-color: var(--ink); }
+  .portrait {
+    width: 148px; height: 148px;
+    object-fit: cover;
+    border: 1px solid var(--ink);
+    padding: 5px;
+    background: var(--paper);
+    display: block;
+    filter: grayscale(0.15) contrast(1.02);
+  }
+  .portrait-cap {
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-top: 6px;
+    text-align: right;
+  }
+
+  /* Thesis */
+  .thesis { padding: 44px 0 34px; }
+  .thesis blockquote {
+    margin: 0;
+    font-family: var(--display);
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(1.3rem, 3vw, 1.6rem);
+    line-height: 1.48;
+    max-width: 60ch;
+  }
+  .thesis blockquote::before { content: "\201C"; color: var(--brass); }
+  .thesis blockquote::after { content: "\201D"; color: var(--brass); }
+  .thesis .support { margin-top: 18px; max-width: 66ch; color: var(--ink-soft); font-size: 0.98rem; }
+
+  /* Figures strip */
+  .figures {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--rule-strong);
+    border-bottom: 1px solid var(--rule-strong);
+    background: var(--paper);
+  }
+  .fig { padding: 20px 16px 18px; border-right: 1px solid var(--rule); }
+  .fig:last-child { border-right: none; }
+  .fig .n {
+    font-family: var(--display);
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  .fig .l { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.04em; color: var(--ink-soft); margin-top: 8px; line-height: 1.45; }
+
+  /* Sections */
+  section.block { padding: 44px 0; border-bottom: 1px solid var(--rule); }
+  .section-head { display: flex; align-items: baseline; margin-bottom: 22px; }
+  .section-head .num { font-family: var(--mono); font-size: 0.78rem; color: var(--brass-deep); margin-right: 14px; min-width: 22px; }
+  .section-head h2 { font-size: 1.08rem; text-transform: uppercase; letter-spacing: 0.07em; font-weight: 600; }
+  .section-intro { color: var(--ink-soft); font-size: 0.95rem; max-width: 64ch; margin: -8px 0 22px; }
+
+  /* Ledger tables */
+  .ledger { width: 100%; border-collapse: collapse; }
+  .ledger tr { border-bottom: 1px solid var(--rule); }
+  .ledger tr:last-child { border-bottom: none; }
+  .ledger td { padding: 13px 0; vertical-align: top; }
+  .ledger td.cat {
+    width: 190px;
+    padding-right: 20px;
+    font-family: var(--mono);
+    font-size: 0.73rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--brass-deep);
+  }
+  .ledger td.items { font-size: 0.93rem; }
+  .ledger .pname { font-family: var(--display); font-weight: 600; font-size: 1rem; display: block; }
+  .ledger .porg { font-family: var(--mono); font-size: 0.72rem; color: var(--ink-soft); }
+
+  /* Method */
+  .method { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1px solid var(--rule-strong); background: var(--paper); }
+  .step { padding: 18px 16px; border-right: 1px solid var(--rule); }
+  .step:last-child { border-right: none; }
+  .step .sn { font-family: var(--mono); font-size: 0.72rem; color: var(--brass-deep); letter-spacing: 0.06em; }
+  .step h3 { font-size: 1.02rem; font-weight: 600; margin: 6px 0 6px; }
+  .step p { font-size: 0.86rem; color: var(--ink-soft); line-height: 1.55; }
+
+  /* Case file */
+  .case-file { background: var(--paper-raised); border: 1px solid var(--rule-strong); padding: 28px; }
+  .case-tab { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brass-deep); margin-bottom: 10px; }
+  .case-file h3 { font-size: 1.35rem; font-weight: 700; }
+  .case-file .desc { margin: 10px 0 18px; font-size: 0.95rem; max-width: 64ch; }
+  pre.code {
+    margin: 0;
+    background: var(--code-bg);
+    color: #e7e2d4;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    line-height: 1.7;
+    padding: 18px 20px;
+    overflow-x: auto;
+    border: 1px solid var(--ink);
+  }
+  pre.code .kw { color: #e3a24b; }
+  pre.code .fn { color: #9fc6e8; }
+  pre.code .cm { color: #8391a8; font-style: italic; }
+  pre.code .st { color: #b9d79a; }
+  .verdicts { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 16px; border: 1px dashed var(--rule-strong); }
+  .verdict { padding: 12px 14px; border-right: 1px dashed var(--rule-strong); font-family: var(--mono); font-size: 0.74rem; color: var(--ink-soft); line-height: 1.5; }
+  .verdict:last-child { border-right: none; }
+  .verdict b { display: block; color: var(--ink); font-weight: 600; margin-bottom: 3px; }
+  .verdict .pass { color: #3f7a4a; }
+  .verdict .fail { color: #a2442e; }
+  .case-links { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 20px; }
+  .ulink {
+    font-family: var(--mono);
+    font-size: 0.84rem;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--brass);
+    padding-bottom: 2px;
+  }
+  .ulink:hover { border-bottom-color: var(--ink); }
+
+  /* Timeline */
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before { content: ""; position: absolute; left: 4px; top: 7px; bottom: 7px; width: 1px; background: var(--rule-strong); }
+  .entry { position: relative; margin-bottom: 30px; }
+  .entry:last-child { margin-bottom: 0; }
+  .entry::before { content: ""; position: absolute; left: -28px; top: 6px; width: 9px; height: 9px; background: var(--paper); border: 1.5px solid var(--brass-deep); }
+  .entry .when { font-family: var(--mono); font-size: 0.74rem; color: var(--brass-deep); }
+  .entry h3 { font-size: 1.06rem; font-weight: 600; margin-top: 3px; }
+  .entry .org { font-family: var(--mono); font-size: 0.8rem; color: var(--ink-soft); margin-top: 2px; }
+  .entry ul { margin: 10px 0 0; padding: 0; list-style: none; }
+  .entry li { font-size: 0.92rem; padding-left: 18px; position: relative; margin-bottom: 6px; }
+  .entry li::before { content: "\2014"; position: absolute; left: 0; color: var(--brass); }
+
+  /* Credentials */
+  .creds { display: grid; grid-template-columns: 1fr 1fr; gap: 0 36px; }
+  .creds h3 { font-family: var(--mono); font-size: 0.73rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brass-deep); margin-bottom: 10px; }
+  .creds ul { margin: 0; padding: 0; list-style: none; }
+  .creds li { padding: 10px 0; border-bottom: 1px solid var(--rule); font-size: 0.92rem; }
+  .creds li:last-child { border-bottom: none; }
+  .creds li span { display: block; font-family: var(--mono); font-size: 0.72rem; color: var(--ink-soft); }
+
+  /* Contact */
+  .contact { padding: 48px 0 40px; }
+  .contact h2 { font-size: clamp(1.5rem, 3.5vw, 1.9rem); font-weight: 700; max-width: 26ch; }
+  .contact p { margin-top: 12px; color: var(--ink-soft); max-width: 60ch; font-size: 0.96rem; }
+  .engage { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .engage span { font-family: var(--mono); font-size: 0.74rem; border: 1px solid var(--rule-strong); padding: 5px 10px; background: var(--paper); }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
   .btn {
     display: inline-block;
-    background: var(--accent);
-    color: #fff;
+    padding: 11px 18px;
+    font-family: var(--mono);
+    font-size: 0.84rem;
     text-decoration: none;
-    padding: 9px 18px;
-    border-radius: 6px;
-    font-size: 0.9rem;
-    margin-top: 10px;
+    border: 1.5px solid var(--ink);
   }
-  .btn:hover { background: #1d4ed8; }
+  .btn.primary { background: var(--ink); color: var(--paper); }
+  .btn.primary:hover { background: var(--brass-deep); border-color: var(--brass-deep); }
+  .btn.ghost { color: var(--ink); background: var(--paper); }
+  .btn.ghost:hover { border-color: var(--brass-deep); color: var(--brass-deep); }
+
   footer {
-    text-align: center;
-    padding: 36px 24px;
-    color: var(--muted);
-    font-size: 0.85rem;
+    border-top: 2.5px solid var(--ink);
+    padding: 18px 0 56px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--ink-soft);
   }
-  @media (max-width: 600px) {
-    header { padding: 40px 18px 36px; }
-    header h1 { font-size: 1.6rem; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .masthead, .thesis, .figures { animation: rise 0.5s ease-out both; }
+    .thesis { animation-delay: 0.06s; }
+    .figures { animation-delay: 0.12s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  }
+  @media (max-width: 680px) {
+    .masthead { grid-template-columns: 1fr; }
+    .masthead .portrait-box { order: -1; }
+    .portrait { width: 112px; height: 112px; }
+    .portrait-cap { text-align: left; }
+    .figures { grid-template-columns: 1fr 1fr; }
+    .fig:nth-child(2) { border-right: none; }
+    .fig:nth-child(-n+2) { border-bottom: 1px solid var(--rule); }
+    .method { grid-template-columns: 1fr 1fr; }
+    .step:nth-child(2) { border-right: none; }
+    .step:nth-child(-n+2) { border-bottom: 1px solid var(--rule); }
+    .verdicts { grid-template-columns: 1fr; }
+    .verdict { border-right: none; border-bottom: 1px dashed var(--rule-strong); }
+    .verdict:last-child { border-bottom: none; }
+    .creds { grid-template-columns: 1fr; gap: 24px; }
+    .ledger td.cat { width: 118px; font-size: 0.66rem; padding-right: 12px; }
+    .case-file { padding: 20px 18px; }
   }
 </style>
 </head>
 <body>
+<div class="wrap">
 
-<header>
-  <h1>Gift Sunday</h1>
-  <div class="role">Finance Expert &amp; AI/LLM Evaluation Specialist (RLHF) · Financial Modelling &amp; Automation</div>
-  <div class="links">
-    <a href="mailto:sundaygift823@gmail.com">Email</a>
-    <a href="https://linkedin.com/in/sundaygift" target="_blank">LinkedIn</a>
-    <a href="https://github.com/giftsunday" target="_blank">GitHub</a>
-  </div>
-</header>
-
-<main>
-
-  <section>
-    <h2>About</h2>
-    <p class="lead">Finance professional with 5+ years of experience, including 3+ years applying software, automation, and AI to financial and business problems. Applies finance expertise to train and evaluate large language models (LLMs) through Reinforcement Learning from Human Feedback (RLHF) — reviewing AI outputs for financial reasoning, financial statement accuracy, and regulatory soundness. Builds and deploys AI agents and finance automation workflows using Python, SQL, REST APIs, and automation platforms including n8n, Make, and Zapier.</p>
-  </section>
-
-  <section>
-    <h2>Skills</h2>
-    <div class="skills-grid">
-      <span class="skill-tag">Financial Analysis</span>
-      <span class="skill-tag">Financial Modelling</span>
-      <span class="skill-tag">Valuation</span>
-      <span class="skill-tag">Investment Research</span>
-      <span class="skill-tag">Risk &amp; Compliance Review</span>
-      <span class="skill-tag">RLHF</span>
-      <span class="skill-tag">LLM Evaluation</span>
-      <span class="skill-tag">Hallucination Detection</span>
-      <span class="skill-tag">Rubric Design</span>
-      <span class="skill-tag">Multimodal AI</span>
-      <span class="skill-tag">Python</span>
-      <span class="skill-tag">SQL</span>
-      <span class="skill-tag">REST APIs</span>
-      <span class="skill-tag">LangChain</span>
-      <span class="skill-tag">Autonomous AI Agents</span>
-      <span class="skill-tag">Workflow Automation (n8n, Make, Zapier)</span>
-      <span class="skill-tag">Google Cloud Platform</span>
-      <span class="skill-tag">Linux / VPS</span>
-    </div>
-  </section>
-
-  <section>
-    <h2>Featured Project</h2>
-    <div class="project-card">
-      <h3>Finance LLM Response Evaluator</h3>
-      <p>An RLHF-style evaluation tool that independently recalculates financial figures from raw data to catch calculation errors and hallucinations in AI-generated financial analysis — the same methodology used in real RLHF/finance-evaluation work.</p>
-      <div class="tags">
-        <span class="tag">RLHF</span>
-        <span class="tag">LLM Evaluation</span>
-        <span class="tag">Finance</span>
-        <span class="tag">Python</span>
-        <span class="tag">Hallucination Detection</span>
+  <header class="masthead">
+    <div>
+      <div class="eyebrow">Dossier · Finance and AI model evaluation</div>
+      <h1>Gift Sunday</h1>
+      <div class="role-line">Finance Expert · RLHF &amp; LLM Evaluation · Financial Automation</div>
+      <div class="status">Available for remote contract work</div>
+      <div class="meta-row">
+        <span>Lagos, Nigeria (WAT, UTC+1)</span>
+        <a href="mailto:sundaygift823@gmail.com">sundaygift823@gmail.com</a>
+        <a href="https://linkedin.com/in/sundaygift" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/giftsunday" target="_blank" rel="noopener">GitHub</a>
+        <a href="Gift-Sunday-Resume.pdf" download>Download CV (PDF)</a>
       </div>
-      <a class="btn" href="https://github.com/giftsunday/finance-llm-evaluator" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="portrait-box">
+      <img class="portrait" src="portrait.jpg" alt="Portrait of Gift Sunday" width="148" height="148">
+      <div class="portrait-cap">BSc Finance, UNILAG</div>
+    </div>
+  </header>
+
+  <section class="thesis">
+    <blockquote>Before a model's financial reasoning reaches a lender, a regulator or a client, I check whether its arithmetic survives contact with the real numbers.</blockquote>
+    <p class="support">I spent five years in finance doing financial analysis, valuation, budgeting, and risk and compliance review. I now apply that to training and evaluating large language models through Reinforcement Learning from Human Feedback. I recompute what a model claims, flag what does not hold up, and write the rationale that teaches the next version to do better. I also build the agents and automations that put this work into production.</p>
+  </section>
+
+  <div class="figures" role="list">
+    <div class="fig" role="listitem"><div class="n">5+</div><div class="l">years of professional finance experience</div></div>
+    <div class="fig" role="listitem"><div class="n">98%+</div><div class="l">evaluation accuracy maintained on RLHF work</div></div>
+    <div class="fig" role="listitem"><div class="n">10+</div><div class="l">concurrent client AI projects, sub-24-hour SLA</div></div>
+    <div class="fig" role="listitem"><div class="n">60–80%</div><div class="l">manual effort removed per automation engagement</div></div>
+  </div>
+
+  <section class="block">
+    <div class="section-head"><span class="num">01</span><h2>Capabilities</h2></div>
+    <table class="ledger">
+      <tr><td class="cat">Finance</td><td class="items">Financial analysis and modelling, financial statement analysis, valuation, investment research, portfolio and credit analysis, cash flow analysis, budgeting and forecasting, risk and regulatory compliance review</td></tr>
+      <tr><td class="cat">AI evaluation</td><td class="items">RLHF, LLM evaluation, reward model training data, rubric design, preference rewrites, hallucination detection, error analysis, edge case identification, multimodal annotation (CVAT, Labelbox)</td></tr>
+      <tr><td class="cat">Build &amp; automate</td><td class="items">Python, SQL, Bash, REST APIs, JSON, YAML, LangChain, autonomous AI agents, n8n, Make, Zapier, Google Cloud Platform, DigitalOcean, Linux VPS</td></tr>
+      <tr><td class="cat">Operations</td><td class="items">Operations management, vendor management, compliance audits, project and client relationship management, technical documentation</td></tr>
+    </table>
+  </section>
+
+  <section class="block">
+    <div class="section-head"><span class="num">02</span><h2>Method</h2></div>
+    <p class="section-intro">How I review a model's answer to a finance question. The same four steps run through my RLHF work and the evaluator below.</p>
+    <div class="method">
+      <div class="step"><div class="sn">STEP 1</div><h3>Recompute</h3><p>Work the figure out again from the raw inputs. The model's stated number is a claim, not evidence.</p></div>
+      <div class="step"><div class="sn">STEP 2</div><h3>Compare</h3><p>Check the claim against the recomputed value, within a stated tolerance for rounding.</p></div>
+      <div class="step"><div class="sn">STEP 3</div><h3>Score</h3><p>Grade accuracy, completeness and reasoning against a rubric, including the regulatory points the question requires.</p></div>
+      <div class="step"><div class="sn">STEP 4</div><h3>Explain</h3><p>Write a structured rationale that a trainer, or the next model version, can act on.</p></div>
     </div>
   </section>
 
-  <section>
-    <h2>Experience</h2>
+  <section class="block">
+    <div class="section-head"><span class="num">03</span><h2>Case file · Open-source work</h2></div>
+    <div class="case-file">
+      <div class="case-tab">Ref. GS-FIN-001 · Python · RLHF methodology</div>
+      <h3>Finance LLM Response Evaluator</h3>
+      <p class="desc">A working evaluator that never trusts a model's stated figure. It recomputes the real financial metric from raw inputs, checks the answer covers what the question asked, scores it on a 100-point rubric and writes a structured rationale for each case.</p>
+<pre class="code"><span class="cm"># the model's number is a claim; recompute it from the inputs</span>
+<span class="kw">def</span> <span class="fn">compute_metric</span>(metric, financials):
+    <span class="kw">if</span> metric == <span class="st">"current_ratio"</span>:
+        <span class="kw">return</span> financials[<span class="st">"current_assets"</span>] / financials[<span class="st">"current_liabilities"</span>]
 
-    <div class="job">
-      <h3>Finance Expert (AI Training)</h3>
-      <div class="meta">micro1 · Remote (Contract) · 2026 – Present</div>
-      <ul>
-        <li>Evaluate and rank LLM-generated responses on financial analysis, valuation, and corporate finance for accuracy and reasoning quality.</li>
-        <li>Author finance prompts and grading rubrics; identify hallucinations and regulatory misstatements to support RLHF model training.</li>
-      </ul>
+actual = compute_metric(item[<span class="st">"metric"</span>], item[<span class="st">"financials"</span>])
+<span class="kw">if</span> abs(actual - stated_value) &gt; TOLERANCE:
+    flags.append(<span class="st">"CALCULATION ERROR / POSSIBLE HALLUCINATION"</span>)</pre>
+      <div class="verdicts">
+        <div class="verdict"><b>Response #1</b>Stated 2.0, recomputed 2.0<br><span class="pass">PASS · 100/100</span></div>
+        <div class="verdict"><b>Response #2</b>Stated 1.5, recomputed 2.0<br><span class="fail">Calculation error · 50/100</span></div>
+        <div class="verdict"><b>Response #3</b>Correct figure, no covenant point<br><span class="fail">Incomplete · 70/100</span></div>
+      </div>
+      <div class="case-links">
+        <a class="ulink" href="https://github.com/giftsunday/finance-llm-evaluator" target="_blank" rel="noopener">→ Read the code on GitHub</a>
+        <a class="ulink" href="https://github.com/giftsunday/finance-llm-evaluator/blob/main/evaluation_report.json" target="_blank" rel="noopener">→ See the full evaluation report</a>
+      </div>
     </div>
-
-    <div class="job">
-      <h3>Advanced AI Implementation Specialist and Model Trainer (RLHF)</h3>
-      <div class="meta">Invisible Technologies · Remote (Contract) · Feb 2026 – Sep 2026</div>
-      <ul>
-        <li>Led LLM evaluation and optimisation through RLHF across finance, marketing, and education domains.</li>
-        <li>Built and deployed autonomous AI agents and integrated systems via REST APIs and automation frameworks (n8n, Make, Zapier).</li>
-      </ul>
-    </div>
-
-    <div class="job">
-      <h3>Administrative Officer</h3>
-      <div class="meta">Foremost Radiology Consultants Limited · Lagos, Nigeria · Apr 2021 – Mar 2026</div>
-      <ul>
-        <li>Led operations management across multiple healthcare facilities, including budget, vendor management, compliance, and financial record-keeping.</li>
-      </ul>
-    </div>
-
-    <div class="job">
-      <h3>Freelance AI Agent Developer and Video Evaluator</h3>
-      <div class="meta">Self-Employed · Remote (Side Project) · Mar 2023 – Dec 2025</div>
-      <ul>
-        <li>Developed finance-focused automation workflows and custom AI agents for small business clients, reducing manual effort by 60–80% per engagement.</li>
-      </ul>
-    </div>
-
   </section>
 
-  <section>
-    <h2>Education</h2>
-    <p class="lead">Bachelor of Science (BSc), Finance — University of Lagos, Nigeria (2016–2021)<br>
-    Higher National Diploma (HND), Shipping and Port Management — Certified Institute of Shipping, Nigeria</p>
+  <section class="block">
+    <div class="section-head"><span class="num">04</span><h2>Selected project work</h2></div>
+    <p class="section-intro">Client engagements delivered through Invisible Technologies in 2026.</p>
+    <table class="ledger">
+      <tr><td class="cat">Rubrics &amp; benchmarks</td><td class="items"><span class="pname">GDPval Rubrics</span>Professional-grade rubrics, high-complexity tasks and benchmark training data for evaluating AI models on finance, marketing and general knowledge deliverables.</td></tr>
+      <tr><td class="cat">Error review</td><td class="items"><span class="pname">Individual Errata Review (RLHF)</span>Systematic error detection and correction across LLM response datasets, focused on financial reasoning and financial statement accuracy, with detailed error categorisation.</td></tr>
+      <tr><td class="cat">Reward modelling</td><td class="items"><span class="pname">RM Preference Rewrites</span>Rewrote AI responses to reflect preferred behaviour in tone, accuracy, helpfulness and safety, producing reward model training data.</td></tr>
+      <tr><td class="cat">Dataset curation</td><td class="items"><span class="pname">Cosmo Prompt Collection V2</span>Designed and deployed a prompt dataset pipeline; authored, evaluated and expanded prompts across finance, marketing, education and STEM.</td></tr>
+      <tr><td class="cat">AI agents</td><td class="items"><span class="pname">Shell NGM: AI Video Analysis System</span>Built a video analysis and Q&amp;A system integrating AI agents for automated content evaluation, summarisation and client reporting.</td></tr>
+      <tr><td class="cat">Multimodal</td><td class="items"><span class="pname">Microsoft Hawkeye: Multimodal Annotation</span>Led image annotation, bounding box labelling and QA review workflows supporting multimodal model training at scale.</td></tr>
+    </table>
   </section>
 
-</main>
+  <section class="block">
+    <div class="section-head"><span class="num">05</span><h2>Record of engagements</h2></div>
+    <div class="timeline">
+      <div class="entry">
+        <div class="when">2026 – Present</div>
+        <h3>Finance Expert (AI Training)</h3>
+        <div class="org">micro1 · Remote, contract</div>
+        <ul>
+          <li>Evaluate and rank LLM responses on financial analysis, financial statement interpretation, valuation and corporate finance.</li>
+          <li>Author finance prompts and grading rubrics covering investment research, cash flow, forecasting, and risk and compliance scenarios.</li>
+          <li>Identify hallucinations, calculation errors and regulatory misstatements, writing structured rationales for RLHF training.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="when">Feb 2026 – Sep 2026</div>
+        <h3>Advanced AI Implementation Specialist &amp; Model Trainer (RLHF)</h3>
+        <div class="org">Invisible Technologies · Remote, contract</div>
+        <ul>
+          <li>Led LLM evaluation and optimisation through RLHF across finance, marketing and education.</li>
+          <li>Built and deployed agentic AI systems for sales, customer success, content and reporting, integrated into client production environments.</li>
+          <li>Managed 10+ concurrent client projects end to end while holding a sub-24-hour SLA.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="when">Apr 2021 – Mar 2026</div>
+        <h3>Administrative Officer</h3>
+        <div class="org">Foremost Radiology Consultants Limited · Lagos</div>
+        <ul>
+          <li>Led operations across multiple healthcare facilities: budget management, procurement, staff coordination and scheduling.</li>
+          <li>Managed vendors, coordinated regulatory compliance and audits, and maintained billing and financial records.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="when">Mar 2023 – Dec 2025</div>
+        <h3>Freelance AI Agent Developer &amp; Video Evaluator</h3>
+        <div class="org">Self-employed · Remote, alongside full-time role</div>
+        <ul>
+          <li>Built finance automation for small businesses: expense tracking, invoice processing and financial summaries.</li>
+          <li>Integrated client tools through APIs and n8n, Make and Zapier, cutting manual effort by 60–80% per engagement.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-<footer>
-  Gift Sunday · Lagos, Nigeria · sundaygift823@gmail.com
-</footer>
+  <section class="block">
+    <div class="section-head"><span class="num">06</span><h2>Credentials</h2></div>
+    <div class="creds">
+      <div>
+        <h3>Education</h3>
+        <ul>
+          <li>BSc Finance<span>University of Lagos · 2016–2021</span></li>
+          <li>HND, Shipping and Port Management<span>Certified Institute of Shipping, Nigeria</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Certifications</h3>
+        <ul>
+          <li>Certified Audio and Visual Annotator<span>micro1</span></li>
+          <li>English Language Expert, C2 Level<span>Invisible Technologies</span></li>
+          <li>Advanced Prompt Engineering and Evaluation<span>Invisible Technologies</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
+  <section class="contact">
+    <h2>Need finance answers from your model that hold up to an analyst?</h2>
+    <p>I take on remote contract work in finance-domain AI training and evaluation, and in finance automation builds.</p>
+    <div class="engage">
+      <span>Finance RLHF evaluation</span>
+      <span>Rubric &amp; benchmark design</span>
+      <span>Hallucination &amp; error review</span>
+      <span>Finance automation &amp; AI agents</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn primary" href="mailto:sundaygift823@gmail.com">Email me</a>
+      <a class="btn ghost" href="Gift-Sunday-Resume.pdf" download>Download CV</a>
+      <a class="btn ghost" href="https://linkedin.com/in/sundaygift" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>Gift Sunday · Lagos, Nigeria</span>
+    <span>giftsunday.github.io</span>
+  </footer>
+
+</div>
 </body>
 </html>
